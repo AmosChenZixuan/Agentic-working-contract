@@ -5,8 +5,9 @@ description: >
   Cut cruft from code that already exists. Use after an implementation, diff, or
   PR is written and you want it leaner — when reviewing changes, or asked to
   "simplify this", "is this over-engineered / too much code", "trim the tests",
-  "clean up the comments", or "review my changes for bloat". razor-code dispatches
-  fresh-eyes reviewer subagents and aggregates what to remove across four cuts:
+  "clean up the comments", or "review my changes for bloat". razor-code reviews
+  with fresh eyes (a cold subagent when this session wrote the code) and reports
+  what to remove across four cuts:
   over-engineering & over-defense, needless complexity & duplication, dead-weight
   comments, and low-value tests — never touching what earns its place, never
   accepting a behavior change. Post-implementation only: it cuts written code. To
@@ -31,13 +32,13 @@ Two non-negotiables:
   later edit *there* breaks *here* with the suite still green. Whatever you
   can't establish in place is behavior-affecting: name the invariant as the
   risk, route it to sign-off, never present it as safe.
-- **Fresh eyes, not the author's.** Reviewers see the code, never the reasoning
-  behind it, so cuts aren't rationalized away (the dispatch below is what keeps
-  them cold).
+- **Fresh eyes, not the author's.** The reviewer sees the code, never the
+  reasoning behind it, so cuts aren't rationalized away (step 2 below is what
+  keeps the review cold).
 
 ## The four cuts
 
-Each reviewer applies one cut.
+Apply every cut whose code is present in the change.
 
 **1. Over-engineering & over-defense.** Walk the ladder; stop at the first rung
 that holds:
@@ -84,15 +85,16 @@ sole verifier of a behavior to save time.
 
 1. **Scope.** Default to the current change (the diff); narrow it if the user
    names a cut ("just the tests") or a path.
-2. **Dispatch reviewers.** Size the dispatch to the change: a small diff → one
-   subagent carrying all applicable cuts; a large or multi-area diff → one
-   subagent per cut, in parallel. Skip a cut whose code isn't present (no test
-   changes → no test reviewer). Each subagent starts cold and cannot see this
-   skill, so put everything it needs in its prompt: the diff and surrounding
-   code — but **not** the design rationale, whose absence is what keeps its eyes
-   fresh — plus, for every cut it owns, that cut's brief above, the behavior
-   rule, and the finding schema. A reviewer returns findings only; it never
-   edits.
+2. **Review cold.** If this session didn't write or design the code, you are
+   already cold: apply the cuts inline, no subagents. If it did, dispatch one
+   subagent carrying all applicable cuts — running this skill is the user's
+   request to spawn it. Split into one per cut, in parallel, only when the diff
+   is too large for one reviewer. Skip a cut whose code isn't present (no test
+   changes → no test cut). A subagent starts cold and cannot see this skill, so
+   put everything it needs in its prompt: the diff and surrounding code — but
+   **not** the design rationale, whose absence is what keeps its eyes fresh —
+   plus, for every cut it owns, that cut's brief above, the behavior rule, and
+   the finding schema. A reviewer returns findings only; it never edits.
 3. **Aggregate.** Collect every finding. Dedupe overlaps (over-engineering and
    complexity will collide), reconcile conflicts, and split into safe cuts vs.
    behavior-affecting flags. Re-check the keep guard: never drop trust-boundary
