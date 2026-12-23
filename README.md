@@ -20,7 +20,7 @@ Tell your agent:
 read https://github.com/AmosChenZixuan/Agentic-working-contract/blob/main/INSTALL.md and follow it
 ```
 
-The harness walks you through picking skills (superpowers, caveman, etc.) and Claude plugins (feature-dev, claude-hud, etc.) and installs only what you choose.
+The harness walks you through picking skills (superpowers, caveman, etc.) and Claude plugins (context7, claude-hud, etc.) and installs only what you choose.
 
 ---
 
@@ -65,12 +65,9 @@ Installable via the harness (`INSTALL.md`)
 
 | Plugin | What it does |
 |--------|-------------|
-| `feature-dev` | guided feature development with codebase understanding |
-| `pr-review-toolkit` | comprehensive PR review using specialized agents |
 | `chrome-devtools-mcp` | Chrome DevTools via MCP for debugging and browser automation |
 | `claude-hud` | statusline for Claude Code |
 | `claude-md-management` | audit & maintain CLAUDE.md files |
-| `commit-commands` | git commit / push / PR commands |
 | `context7` | up-to-date library docs via MCP |
 | `skill-creator` | create, edit, and eval skills |
 

@@ -34,18 +34,12 @@ skills:
 
 plugins:
   claude:
-    - name: feature-dev
-      description: guided feature development with codebase understanding
-    - name: pr-review-toolkit
-      description: comprehensive PR review using specialized agents
     - name: chrome-devtools-mcp
       description: Chrome DevTools via MCP for debugging and browser automation
     - name: claude-hud
       description: statusline for Claude Code
     - name: claude-md-management
       description: audit & maintain CLAUDE.md files
-    - name: commit-commands
-      description: git commit / push / PR commands
     - name: context7
       description: up-to-date library docs via MCP
     - name: skill-creator
