@@ -90,7 +90,7 @@ The backbone of the contract. Sharpen the idea into design decisions, file it as
 - **`/to-issues`** — turn the resolved spec (or a conversation) into agent-ready GitHub issues: spikes, epics, and 1:1-with-a-PR issues.
 - **`/shipit`** — take **one** agent-ready unit and deliver **one** review-ready PR. The main agent plans, codes, and commits (incremental, never amended) on a worktree or feature branch — never on `main`. Review runs in two phases: get it **right** first (blackbox AC verification, looping on correctness fixes), then make it **lean** (`razor-code`, once on the settled diff, with a targeted re-verify of any AC whose code it cut). The loop exits when both reviewers return zero blockers, then shipit opens a non-draft PR and posts a session reflection as a comment. It never merges and never closes the issue — the human reviews, merges, and closes.
 
-Each link stands alone: `/shipit` takes any agent-ready spec or clear request, building one inline (`grill-me` → spec → `razor`) if it isn't ready yet.
+Each link stands alone: `/shipit` takes any agent-ready spec or clear request, building one inline (fill gaps → spec → `razor`) if it isn't ready yet.
 
 ### Superpower Flow (alternative)
 

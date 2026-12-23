@@ -17,7 +17,7 @@ The AWC chain is `grill-me → to-issues → shipit`. shipit expects the spec to
 
 A unit is **agent-ready** when it states: a single goal, scope (in / out), the files/modules touched, and acceptance criteria (AC) that are observable and testable. Read the input — a GitHub issue, a spec file, or the conversation.
 
-If it isn't agent-ready, build it inline: invoke `grill-me` to clarify the gaps, draft the spec, then invoke `razor` to cut it to the smallest design that meets the real need.
+If it isn't agent-ready, build it inline: fill the gaps from the repo first, ask the user only what it can't answer and would change the goal, scope, or AC, draft the spec with any remaining assumptions stated, then invoke `razor` to cut it to the smallest design that meets the real need.
 
 **Re-derive the spec's factual premises before planning.** Every claim the work rests on — a file is committed, a path exists, a count, a command currently passes — gets confirmed with the command that actually answers it (`git ls-files`, not `ls`) against the branch, not the working tree. A wrong premise silently redefines the unit: implementing the issue as written is what turns CI red. Contradictions go in the PR body.
 
@@ -27,7 +27,7 @@ If an AC genuinely needs a resource the agent can't reach here — a live extern
 
 ### 2. Workspace
 
-Never work on main/master — refuse and prompt. Honor a workspace mode the user already stated; otherwise ask `[branch / worktree]`, never a silent default. `branch` → `git checkout -b <slug>` (slug from the goal) from the repo's main ref. `worktree` → `superpowers:using-git-worktrees` if available, else `git worktree add`. `cd` in, then write the resolved spec **outside the repo tree** to `$SPEC` — a user-named temp dir if one's given (CLAUDE.md or this session, `~` expanded), else `${TMPDIR:-${TMP:-${TEMP:-/tmp}}}` — named `shipit-spec-<slug>.md`. It's the only state shipit keeps on disk and becomes the PR body (deleted in step 5). Keep it out of the repo: a tracked path gets swept into commits by `git add`.
+Never commit on main/master. Honor a workspace mode the user already stated. Otherwise pick without asking and say which in one line: `worktree` when another agent session is working in this repo (the user said so, or the harness lists one) or the working tree has uncommitted changes; else `branch`. `branch` → `git checkout -b <slug>` (slug from the goal) from the repo's main ref. `worktree` → `superpowers:using-git-worktrees` if available, else `git worktree add`. `cd` in. Save the resolved spec to a temp file **outside the repo tree** (a tracked path gets swept into commits by `git add`); it becomes the PR body.
 
 ### 3. Plan
 
@@ -35,7 +35,7 @@ Never work on main/master — refuse and prompt. Honor a workspace mode the user
 
 ### 4. The loop — right, then lean
 
-Main holds full context end-to-end and writes all code. Reviewers are subagents and never edit; they return findings, main fixes. The two reviewers sit on different axes — blackbox checks **correctness**, whitebox (`razor-code`) checks **leanness** — and differ in kind: blackbox returns a per-AC verdict that can close, razor-code a list of proposals that never can, so it informs the loop rather than gating it. They run as two phases, not one interleaved loop: get it right first, then make it lean. Don't polish code that's still wrong, and don't re-run the costly leanness pass on every correctness fix.
+Main holds full context end-to-end and writes all code. Reviewers are subagents — running this skill is the user's request to spawn them — and never edit; they return findings, main fixes. For a re-blackbox, continue the same blackbox agent if the harness allows it, sending only the new diff and the ACs to re-check; otherwise spawn a fresh one. The two reviewers sit on different axes — blackbox checks **correctness**, whitebox (`razor-code`) checks **leanness** — and differ in kind: blackbox returns a per-AC verdict that can close, razor-code a list of proposals that never can, so it informs the loop rather than gating it. They run as two phases, not one interleaved loop: get it right first, then make it lean. Don't polish code that's still wrong, and don't re-run the costly leanness pass on every correctness fix.
 
 **Phase 1 — Right (correctness). No whitebox here.**
 
@@ -55,7 +55,7 @@ Correctness here means **blackbox's AC verification** and nothing more: does the
 
 ### 5. PR + handoff
 
-Push, then `gh pr create` (**not** a draft — the reviewers already passed; title per repo convention). Body = the spec + a one-line whitebox summary + the blackbox AC report + the finding log; add `Closes #NN` if the unit was a GitHub issue. Post the **session reflection as a PR comment** (what was built, honest misses, anything the reviewer should look at hardest). The reflection must flag any **UNVERIFIED** AC residual (step 1), and name any sibling site that shares a fixed bug's shape — surfaced, not fixed. Then delete the temp spec file (`rm "$SPEC"`). Report `REVIEW-READY @ <url>`. The human reviews, merges, and closes.
+Push, then `gh pr create` (**not** a draft — the reviewers already passed; title per repo convention). Body = the spec + a one-line whitebox summary + the blackbox AC report + the finding log; add `Closes #NN` if the unit was a GitHub issue. Post the **session reflection as a PR comment** (what was built, honest misses, anything the reviewer should look at hardest). The reflection must flag any **UNVERIFIED** AC residual (step 1), and name any sibling site that shares a fixed bug's shape — surfaced, not fixed. Report `REVIEW-READY @ <url>`. The human reviews, merges, and closes.
 
 ## Skill preference
 
@@ -63,7 +63,6 @@ Prefer the installed skill per step; degrade inline if absent, and say so once. 
 
 | Step | Prefer | Else |
 |---|---|---|
-| Clarify spec | `grill-me` / `superpowers:brainstorming` | inline Q&A |
 | Cut design | `razor` | inline scope trim |
 | Workspace | `superpowers:using-git-worktrees` | `git worktree add` / `git checkout -b` |
 | TDD | `superpowers:test-driven-development` | inline test-first |
