@@ -20,7 +20,7 @@ Tell your agent:
 read https://github.com/AmosChenZixuan/Agentic-working-contract/blob/main/INSTALL.md and follow it
 ```
 
-The harness walks you through picking skills (superpowers, caveman, etc.) and Claude plugins (context7, claude-hud, etc.) and installs only what you choose.
+The harness walks you through picking skills (superpowers, caveman, etc.) and Claude plugins (context7, claude-hud, etc.) and installs only what you choose. It also offers the AWC global rules (`global/CLAUDE.md`), copied into your user-level config.
 
 ---
 
